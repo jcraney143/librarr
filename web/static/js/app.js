@@ -1,682 +1,7 @@
-// ============================================================
-// I18N (INTERNATIONALIZATION)
-// ============================================================
-let currentLang = localStorage.getItem('librarr_lang') || 'en';
-
-const I18N = {
-  en: {
-    // Navigation
-    nav_search: 'Search',
-    nav_library: 'Library',
-    nav_downloads: 'Downloads',
-    nav_wishlist: 'Wishlist',
-    nav_settings: 'Settings',
-    sign_out: 'Sign out',
-    // Header
-    header_subtitle: 'Self-hosted book manager',
-    // Login modal
-    login_subtitle: 'Sign in to continue',
-    login_sign_in: 'Sign In',
-    login_or: 'or',
-    login_sso: 'Login with SSO',
-    login_with: 'Login with {provider}',
-    login_no_account: 'No account? <a href="#" data-action="showRegisterForm" class="text-indigo-400 hover:text-indigo-300">Register</a>',
-    create_admin_account: 'Create your admin account',
-    create_your_account: 'Create your account',
-    create_account: 'Create Account',
-    back_to_login: 'Back to login',
-    // Labels
-    label_username: 'Username',
-    label_password: 'Password',
-    // Placeholders
-    ph_username: 'Username',
-    ph_password: 'Password',
-    ph_choose_username: 'Choose a username',
-    ph_min_6_chars: 'Min 6 characters',
-    // TOTP
-    totp_enter_code: 'Enter the 6-digit code from your authenticator app, or a backup code.',
-    totp_code_label: 'TOTP Code',
-    totp_verify: 'Verify',
-    s_totp_title: 'Two-Factor Authentication',
-    s_totp_desc: 'Add an extra layer of security with a TOTP authenticator app.',
-    enable_2fa: 'Enable 2FA',
-    disable_2fa: 'Disable 2FA',
-    totp_enabled_msg: 'Two-factor authentication is enabled.',
-    totp_scan_qr: 'Scan this QR code with your authenticator app (Google Authenticator, Authy, etc.)',
-    totp_manual_secret: 'Or enter this secret manually:',
-    totp_setup_uri: 'Setup URI (paste into your authenticator app):',
-    totp_backup_codes: 'Backup Codes (save these somewhere safe!):',
-    verify_enable: 'Verify & Enable',
-    confirm_disable: 'Confirm Disable',
-    totp_disable_desc: 'Enter your current TOTP code to disable 2FA:',
-    // Search
-    tab_ebooks: 'Ebooks',
-    tab_audiobooks: 'Audiobooks',
-    tab_manga: 'Manga',
-    search_placeholder: 'Search for books...',
-    search_placeholder_ab: 'Search for audiobooks...',
-    search_placeholder_manga: 'Search for manga...',
-    sort_relevance: 'Relevance',
-    sort_seeders: 'Seeders',
-    sort_size: 'Size',
-    n_results: '{n} results',
-    search_empty_title: 'Search for your next read',
-    search_empty_hint: 'Try searching by title, author, or ISBN',
-    no_results: 'No results found',
-    no_results_hint: 'Try different keywords or check your spelling',
-    nav_discover: 'Discover',
-    discover_placeholder: 'Search for books to discover...',
-    discover_genre_heading: 'Popular in {genre}',
-    discover_genre_failed: 'Failed to load this genre',
-    genre_fiction: 'Fiction',
-    genre_fantasy: 'Fantasy',
-    genre_mystery: 'Mystery',
-    genre_science_fiction: 'Sci-Fi',
-    genre_romance: 'Romance',
-    genre_biography: 'Biography',
-    genre_history: 'History',
-    genre_young_adult: 'Young Adult',
-    genre_horror: 'Horror',
-    genre_thriller: 'Thriller',
-    request_button: 'Request',
-    requesting: 'Requesting...',
-    requested_badge: 'Requested',
-    request_sent: '"{title}" requested',
-    request_failed: 'Request failed: {msg}',
-    already_requested: '"{title}" has already been requested',
-    discover_detail_error: 'Failed to load book details',
-    discover_recommended_title: 'More by this author',
-    watch_button: 'Watch',
-    watching_badge: 'Watching',
-    watch_author_button: 'Watch {author} for new releases',
-    author_watch_added: 'Watching {author} for new releases',
-    author_watch_failed: 'Failed to watch author',
-    // Calendar
-    nav_calendar: 'Calendar',
-    remove: 'Remove',
-    cal_authors_title: 'Tracked Authors',
-    cal_authors_desc: 'Follow an author to get notified when a new book is found.',
-    ph_author_name: 'Author name',
-    cal_track_btn: 'Track',
-    cal_authors_empty: 'Not tracking any authors yet.',
-    cal_authors_load_failed: 'Failed to load tracked authors',
-    cal_never_checked: 'never',
-    cal_checking_soon: 'soon',
-    cal_last_found: 'Last found: {title}',
-    cal_check_now: 'Check now',
-    cal_next_check: 'Next check: {date}',
-    cal_last_checked: 'Last checked: {date}',
-    author_tracked: 'Tracking {author} for new releases',
-    author_track_failed: 'Failed to track author',
-    author_removed: 'Stopped tracking {author}',
-    author_remove_failed: 'Failed to remove author',
-    author_check_started: 'Checking now',
-    author_check_failed: 'Check failed',
-    cal_releases_title: 'Recent Releases',
-    cal_releases_desc: 'New books found for tracked authors, newest first.',
-    cal_releases_empty: 'No releases found yet.',
-    cal_releases_load_failed: 'Failed to load releases',
-    cal_series_title: 'Series Gaps',
-    cal_series_desc: 'Series in your library with missing volumes.',
-    cal_series_empty: 'No series gaps detected.',
-    cal_series_load_failed: 'Failed to load series',
-    cal_series_progress: '{owned}/{total} owned',
-    cal_series_missing: '{n} missing',
-    cal_search_missing: 'Search missing',
-    series_search_started: 'Searching for missing {series} volumes',
-    series_search_failed: 'Search failed',
-    // Requests
-    nav_requests: 'Requests',
-    requests_title: 'Requests',
-    requests_empty: 'No requests',
-    requests_empty_hint: 'Requested books from Discover will show up here.',
-    req_filter_pending: 'Pending',
-    req_filter_all: 'All',
-    req_approve: 'Approve',
-    req_retry: 'Retry',
-    req_cancel: 'Cancel',
-    req_load_failed: 'Failed to load requests',
-    req_approved_toast: 'Request approved',
-    req_approve_failed: 'Failed to approve request',
-    req_retried_toast: 'Retrying request',
-    req_retry_failed: 'Failed to retry request',
-    req_cancelled_toast: 'Request cancelled',
-    req_cancel_failed: 'Failed to cancel request',
-    req_deleted_toast: 'Request deleted',
-    req_delete_failed: 'Failed to delete request',
-    reqstatus_pending: 'Pending',
-    reqstatus_approved: 'Approved',
-    reqstatus_searching: 'Searching',
-    reqstatus_downloading: 'Downloading',
-    reqstatus_processing: 'Processing',
-    reqstatus_completed: 'Completed',
-    reqstatus_failed: 'Failed',
-    reqstatus_cancelled: 'Cancelled',
-    // Notifications / Webhooks
-    s_webhooks_title: 'Notifications',
-    s_webhooks_desc: 'Send download, request, and author-release events to Discord, ntfy, Pushover, or any webhook-compatible service.',
-    s_webhooks_empty: 'No channels configured yet.',
-    s_wh_name: 'Name',
-    s_wh_type: 'Type',
-    s_wh_url: 'Webhook URL',
-    s_wh_url_ntfy: 'ntfy topic URL',
-    s_wh_token_pushover: 'Application token',
-    s_wh_token_ntfy: 'Access token (optional, for a protected topic)',
-    s_wh_userkey: 'User key',
-    s_wh_pushover_target: 'Pushover',
-    s_wh_enabled: 'Enabled',
-    s_send_test: 'Send Test',
-    s_wh_added: 'Notification channel added',
-    s_wh_add_failed: 'Failed to add channel',
-    s_wh_test_sent: 'Test notification sent',
-    s_wh_test_failed: 'Test failed',
-    s_wh_update_failed: 'Failed to update channel',
-    s_wh_deleted: 'Channel removed',
-    s_wh_delete_failed: 'Failed to remove channel',
-    // Duplicate Finder
-    s_dupes_title: 'Duplicate Finder',
-    s_dupes_desc: 'Library items that share a file path, content hash, or title/author/format.',
-    s_dupes_empty: 'No duplicates found.',
-    s_dupes_reason_path: 'Same file path',
-    s_dupes_reason_content: 'Same content',
-    s_dupes_reason_title: 'Same title & author',
-    s_dupes_delete_item: 'Delete',
-    s_dupes_item_deleted: 'Item deleted',
-    s_dupes_delete_failed: 'Failed to delete item',
-    download: 'Download',
-    download_added: 'Added',
-    download_failed_state: 'Failed',
-    search_failed: 'Search failed: {msg}',
-    n_seeds: '{n} seed',
-    n_leech: '{n} leech',
-    n_copies: '{n} copies',
-    n_copies_title: '{n} identical copies, differing only by file hash',
-    in_library: 'In Library',
-    in_library_title: 'Already in your library as "{title}"',
-    download_anyway: 'Download anyway',
-    already_in_library: 'Already in your library: {title}',
-    // Library
-    library_filter_placeholder: 'Filter library...',
-    library_empty: 'Your library is empty',
-    library_empty_hint: 'Download some books to get started',
-    failed_load_library: 'Failed to load library',
-    other: 'Other',
-    n_items: '{n} items',
-    n_files: '{n} files',
-    n_pages: '{n} pages',
-    open_in_abs: 'Open in Audiobookshelf',
-    open_in_kavita: 'Open in Kavita',
-    prev: 'Prev',
-    next: 'Next',
-    // Downloads
-    downloads_title: 'Downloads',
-    refresh: 'Refresh',
-    clear_completed: 'Clear Completed',
-    no_active_downloads: 'No active downloads',
-    no_downloads_hint: 'Search for books and click download to get started',
-    failed_load_downloads: 'Failed to load downloads',
-    retry: 'Retry',
-    // Status
-    status_downloading: 'Downloading',
-    status_completed: 'Completed',
-    status_error: 'Error',
-    status_organizing: 'Organizing',
-    status_dead_letter: 'Dead Letter',
-    status_queued: 'Queued',
-    status_searching: 'Searching',
-    status_importing: 'Importing',
-    status_retry_wait: 'Retry Wait',
-    // Download actions
-    download_started: 'Download started: {title}',
-    download_complete: 'Download completed: {title}',
-    download_completed: 'Download completed: {title}',
-    download_failed: 'Download failed: {msg}',
-    download_failed_anna_no_match: "Anna's Archive could not find a matching LibGen MD5 for this book. Download it manually from Anna's Archive or choose another source.",
-    download_failed_anna_no_match_action: "Open Anna's Archive",
-    unknown_title: 'Unknown title',
-    unknown_error: 'Unknown error',
-    retrying_download: 'Retrying download',
-    retry_failed: 'Retry failed',
-    cleared_completed: 'Cleared completed downloads',
-    failed_clear: 'Failed to clear',
-    // Wishlist
-    wishlist_title: 'Wishlist',
-    wishlist_add_book: 'Add Book',
-    ph_wishlist_title: 'Title',
-    ph_wishlist_author: 'Author (optional)',
-    opt_ebook: 'Ebook',
-    opt_audiobook: 'Audiobook',
-    opt_manga: 'Manga',
-    add: 'Add',
-    cancel: 'Cancel',
-    wishlist_empty: 'Wishlist is empty',
-    wishlist_empty_hint: 'Add books you want to find later',
-    wishlist_search: 'Search',
-    failed_load_wishlist: 'Failed to load wishlist',
-    err_title_required: 'Title is required',
-    added_to_wishlist: 'Added to wishlist',
-    failed_add_wishlist: 'Failed to add to wishlist',
-    removed_from_wishlist: 'Removed from wishlist',
-    failed_delete: 'Failed to delete',
-    // Settings
-    s_user_mgmt_title: 'User Management',
-    add_new_user: 'Add New User',
-    add_user_btn: 'Add User',
-    role_user: 'User',
-    role_admin: 'Admin',
-    last_login: 'Last login: {date}',
-    never: 'Never',
-    confirm_delete_user: 'Delete user "{username}"? This cannot be undone.',
-    s_connection_tests: 'Connection Tests',
-    conn_prowlarr: 'Prowlarr',
-    conn_qbittorrent: 'qBittorrent',
-    conn_transmission: 'Transmission',
-    conn_sabnzbd: 'SABnzbd',
-    conn_audiobookshelf: 'Audiobookshelf',
-    conn_kavita: 'Kavita',
-    not_tested: 'Not tested',
-    btn_test: 'Test',
-    s_search_sources: 'Search Sources',
-    loading_sources: 'Loading sources...',
-    s_configuration: 'Configuration',
-    loading: 'Loading...',
-    not_configured: 'Not configured',
-    no_config_data: 'No configuration data available',
-    failed_load_config: 'Failed to load configuration',
-    no_sources: 'No sources configured',
-    enabled: 'Enabled',
-    disabled: 'Disabled',
-    failed_load_sources: 'Failed to load sources',
-    testing: 'Testing...',
-    connected: 'Connected',
-    conn_error: 'Error',
-    // TOTP settings toasts
-    failed_setup_totp: 'Failed to setup TOTP',
-    enter_6digit_code: 'Enter the 6-digit code from your app',
-    totp_enabled_success: 'Two-factor authentication enabled',
-    verification_failed: 'Verification failed',
-    enter_totp_code: 'Enter your current TOTP code',
-    totp_disabled_success: 'Two-factor authentication disabled',
-    failed_disable_totp: 'Failed to disable TOTP',
-    // User management toasts
-    user_role_updated: 'User role updated',
-    failed_update_role: 'Failed to update role',
-    user_deleted: 'User deleted',
-    failed_delete_user: 'Failed to delete user',
-    user_created: 'User created',
-    failed_create_user: 'Failed to create user',
-    // Auth
-    signed_in: 'Signed in successfully',
-    admin_created: 'Admin account created. Welcome!',
-    account_created: 'Account created. Please sign in.',
-    signed_out: 'Signed out',
-    err_credentials_required: 'Username and password are required',
-    err_invalid_credentials: 'Invalid credentials',
-    err_connection: 'Connection error',
-    err_code_required: 'Code is required',
-    err_invalid_code: 'Invalid code',
-    backup_code_used: 'Backup code used. Consider generating new ones.',
-    registration_failed: 'Registration failed',
-    // Stats
-    n_items_in_library: '{n} items in library',
-    // Search Preferences
-    search_preferences: 'Search Preferences',
-    filter_non_english: 'Filter non-English results',
-    filter_non_english_desc: 'When enabled, books with non-English titles are hidden from English-focused sources. Multilingual sources (Flibusta, Z-Library) always show all results.',
-    filter_enabled_toast: 'Foreign language filter enabled',
-    filter_disabled_toast: 'Foreign language filter disabled — showing all languages',
-    filter_update_failed: 'Failed to update filter setting',
-    filter_save_failed: 'Failed to save filter setting',
-    // Flibusta / Z-Library config display
-    flibusta_enabled: 'Flibusta',
-    zlibrary_enabled: 'Z-Library',
-  },
-  ru: {
-    // Navigation
-    nav_search: 'Поиск',
-    nav_library: 'Библиотека',
-    nav_downloads: 'Загрузки',
-    nav_wishlist: 'Желаемое',
-    nav_settings: 'Настройки',
-    sign_out: 'Выйти',
-    // Header
-    header_subtitle: 'Менеджер книг для самохостинга',
-    // Login modal
-    login_subtitle: 'Войдите для продолжения',
-    login_sign_in: 'Войти',
-    login_or: 'или',
-    login_sso: 'Войти через SSO',
-    login_with: 'Войти через {provider}',
-    login_no_account: 'Нет аккаунта? <a href="#" data-action="showRegisterForm" class="text-indigo-400 hover:text-indigo-300">Регистрация</a>',
-    create_admin_account: 'Создайте аккаунт администратора',
-    create_your_account: 'Создайте аккаунт',
-    create_account: 'Создать аккаунт',
-    back_to_login: 'Назад к входу',
-    // Labels
-    label_username: 'Логин',
-    label_password: 'Пароль',
-    // Placeholders
-    ph_username: 'Логин',
-    ph_password: 'Пароль',
-    ph_choose_username: 'Выберите логин',
-    ph_min_6_chars: 'Минимум 6 символов',
-    // TOTP
-    totp_enter_code: 'Введите 6-значный код из приложения-аутентификатора или резервный код.',
-    totp_code_label: 'TOTP код',
-    totp_verify: 'Проверить',
-    s_totp_title: 'Двухфакторная аутентификация',
-    s_totp_desc: 'Добавьте дополнительный уровень защиты с помощью TOTP-приложения.',
-    enable_2fa: 'Включить 2FA',
-    disable_2fa: 'Отключить 2FA',
-    totp_enabled_msg: 'Двухфакторная аутентификация включена.',
-    totp_scan_qr: 'Отсканируйте QR-код приложением-аутентификатором (Google Authenticator, Authy и т.д.)',
-    totp_manual_secret: 'Или введите секрет вручную:',
-    totp_setup_uri: 'URI для настройки (вставьте в приложение-аутентификатор):',
-    totp_backup_codes: 'Резервные коды (сохраните в безопасном месте!):',
-    verify_enable: 'Проверить и включить',
-    confirm_disable: 'Подтвердить отключение',
-    totp_disable_desc: 'Введите текущий TOTP-код для отключения 2FA:',
-    // Search
-    tab_ebooks: 'Книги',
-    tab_audiobooks: 'Аудиокниги',
-    tab_manga: 'Манга',
-    search_placeholder: 'Поиск книг...',
-    search_placeholder_ab: 'Поиск аудиокниг...',
-    search_placeholder_manga: 'Поиск манги...',
-    sort_relevance: 'Релевантность',
-    sort_seeders: 'Сидеры',
-    sort_size: 'Размер',
-    n_results: '{n} результатов',
-    search_empty_title: 'Найдите следующую книгу для чтения',
-    search_empty_hint: 'Попробуйте искать по названию, автору или ISBN',
-    no_results: 'Ничего не найдено',
-    no_results_hint: 'Попробуйте другие ключевые слова или проверьте написание',
-    nav_discover: 'Обзор',
-    discover_placeholder: 'Найти книги для просмотра...',
-    discover_genre_heading: 'Популярное в жанре «{genre}»',
-    discover_genre_failed: 'Не удалось загрузить этот жанр',
-    genre_fiction: 'Художественная литература',
-    genre_fantasy: 'Фэнтези',
-    genre_mystery: 'Детектив',
-    genre_science_fiction: 'Фантастика',
-    genre_romance: 'Романтика',
-    genre_biography: 'Биография',
-    genre_history: 'История',
-    genre_young_adult: 'Young Adult',
-    genre_horror: 'Ужасы',
-    genre_thriller: 'Триллер',
-    request_button: 'Запросить',
-    requesting: 'Запрос...',
-    requested_badge: 'Запрошено',
-    request_sent: '«{title}» запрошено',
-    request_failed: 'Ошибка запроса: {msg}',
-    already_requested: '«{title}» уже запрошено',
-    discover_detail_error: 'Не удалось загрузить информацию о книге',
-    discover_recommended_title: 'Ещё у этого автора',
-    watch_button: 'Следить',
-    watching_badge: 'Отслеживается',
-    watch_author_button: 'Следить за новинками автора {author}',
-    author_watch_added: 'Отслеживание новинок автора {author}',
-    author_watch_failed: 'Не удалось начать отслеживание автора',
-    // Calendar
-    nav_calendar: 'Календарь',
-    remove: 'Удалить',
-    cal_authors_title: 'Отслеживаемые авторы',
-    cal_authors_desc: 'Следите за автором, чтобы получать уведомления о новых книгах.',
-    ph_author_name: 'Имя автора',
-    cal_track_btn: 'Отслеживать',
-    cal_authors_empty: 'Пока нет отслеживаемых авторов.',
-    cal_authors_load_failed: 'Не удалось загрузить отслеживаемых авторов',
-    cal_never_checked: 'никогда',
-    cal_checking_soon: 'скоро',
-    cal_last_found: 'Последняя находка: {title}',
-    cal_check_now: 'Проверить сейчас',
-    cal_next_check: 'Следующая проверка: {date}',
-    cal_last_checked: 'Последняя проверка: {date}',
-    author_tracked: 'Отслеживание новинок автора {author}',
-    author_track_failed: 'Не удалось начать отслеживание автора',
-    author_removed: 'Отслеживание автора {author} остановлено',
-    author_remove_failed: 'Не удалось удалить автора',
-    author_check_started: 'Проверка запущена',
-    author_check_failed: 'Ошибка проверки',
-    cal_releases_title: 'Недавние релизы',
-    cal_releases_desc: 'Новые книги отслеживаемых авторов, сначала новые.',
-    cal_releases_empty: 'Релизы пока не найдены.',
-    cal_releases_load_failed: 'Не удалось загрузить релизы',
-    cal_series_title: 'Пробелы в сериях',
-    cal_series_desc: 'Серии в вашей библиотеке с недостающими томами.',
-    cal_series_empty: 'Пробелов в сериях не обнаружено.',
-    cal_series_load_failed: 'Не удалось загрузить серии',
-    cal_series_progress: '{owned}/{total} в наличии',
-    cal_series_missing: 'не хватает {n}',
-    cal_search_missing: 'Найти недостающие',
-    series_search_started: 'Поиск недостающих томов серии {series}',
-    series_search_failed: 'Ошибка поиска',
-    // Requests
-    nav_requests: 'Запросы',
-    requests_title: 'Запросы',
-    requests_empty: 'Нет запросов',
-    requests_empty_hint: 'Книги, запрошенные из раздела «Обзор», появятся здесь.',
-    req_filter_pending: 'Ожидают',
-    req_filter_all: 'Все',
-    req_approve: 'Одобрить',
-    req_retry: 'Повторить',
-    req_cancel: 'Отменить',
-    req_load_failed: 'Не удалось загрузить запросы',
-    req_approved_toast: 'Запрос одобрен',
-    req_approve_failed: 'Не удалось одобрить запрос',
-    req_retried_toast: 'Повторная обработка запроса',
-    req_retry_failed: 'Не удалось повторить запрос',
-    req_cancelled_toast: 'Запрос отменён',
-    req_cancel_failed: 'Не удалось отменить запрос',
-    req_deleted_toast: 'Запрос удалён',
-    req_delete_failed: 'Не удалось удалить запрос',
-    reqstatus_pending: 'Ожидает',
-    reqstatus_approved: 'Одобрен',
-    reqstatus_searching: 'Поиск',
-    reqstatus_downloading: 'Загрузка',
-    reqstatus_processing: 'Обработка',
-    reqstatus_completed: 'Завершён',
-    reqstatus_failed: 'Ошибка',
-    reqstatus_cancelled: 'Отменён',
-    // Notifications / Webhooks
-    s_webhooks_title: 'Уведомления',
-    s_webhooks_desc: 'Отправляйте события загрузок, запросов и новых релизов авторов в Discord, ntfy, Pushover или любой совместимый вебхук.',
-    s_webhooks_empty: 'Каналы ещё не настроены.',
-    s_wh_name: 'Название',
-    s_wh_type: 'Тип',
-    s_wh_url: 'URL вебхука',
-    s_wh_url_ntfy: 'URL темы ntfy',
-    s_wh_token_pushover: 'Токен приложения',
-    s_wh_token_ntfy: 'Токен доступа (необязательно, для защищённой темы)',
-    s_wh_userkey: 'Ключ пользователя',
-    s_wh_pushover_target: 'Pushover',
-    s_wh_enabled: 'Включено',
-    s_send_test: 'Отправить тест',
-    s_wh_added: 'Канал уведомлений добавлен',
-    s_wh_add_failed: 'Не удалось добавить канал',
-    s_wh_test_sent: 'Тестовое уведомление отправлено',
-    s_wh_test_failed: 'Ошибка теста',
-    s_wh_update_failed: 'Не удалось обновить канал',
-    s_wh_deleted: 'Канал удалён',
-    s_wh_delete_failed: 'Не удалось удалить канал',
-    // Duplicate Finder
-    s_dupes_title: 'Поиск дубликатов',
-    s_dupes_desc: 'Элементы библиотеки с одинаковым путём, хешем содержимого или названием/автором/форматом.',
-    s_dupes_empty: 'Дубликаты не найдены.',
-    s_dupes_reason_path: 'Одинаковый путь',
-    s_dupes_reason_content: 'Одинаковое содержимое',
-    s_dupes_reason_title: 'Одинаковые название и автор',
-    s_dupes_delete_item: 'Удалить',
-    s_dupes_item_deleted: 'Элемент удалён',
-    s_dupes_delete_failed: 'Не удалось удалить элемент',
-    download: 'Скачать',
-    download_added: 'Добавлено',
-    download_failed_state: 'Ошибка',
-    search_failed: 'Ошибка поиска: {msg}',
-    n_seeds: '{n} сид.',
-    n_leech: '{n} лич.',
-    n_copies: '{n} копий',
-    n_copies_title: '{n} одинаковых копий, различаются только хешем файла',
-    in_library: 'В библиотеке',
-    in_library_title: 'Уже в вашей библиотеке как «{title}»',
-    download_anyway: 'Всё равно скачать',
-    already_in_library: 'Уже в вашей библиотеке: {title}',
-    // Library
-    library_filter_placeholder: 'Фильтр библиотеки...',
-    library_empty: 'Ваша библиотека пуста',
-    library_empty_hint: 'Скачайте несколько книг для начала',
-    failed_load_library: 'Не удалось загрузить библиотеку',
-    other: 'Другое',
-    n_items: '{n} элементов',
-    n_files: '{n} файлов',
-    n_pages: '{n} страниц',
-    open_in_abs: 'Открыть в Audiobookshelf',
-    open_in_kavita: 'Открыть в Kavita',
-    prev: 'Назад',
-    next: 'Далее',
-    // Downloads
-    downloads_title: 'Загрузки',
-    refresh: 'Обновить',
-    clear_completed: 'Очистить завершённые',
-    no_active_downloads: 'Нет активных загрузок',
-    no_downloads_hint: 'Найдите книги и нажмите «Скачать» для начала',
-    failed_load_downloads: 'Не удалось загрузить список загрузок',
-    retry: 'Повторить',
-    // Status
-    status_downloading: 'Загрузка',
-    status_completed: 'Завершено',
-    status_error: 'Ошибка',
-    status_organizing: 'Организация',
-    status_dead_letter: 'Dead Letter',
-    status_queued: 'В очереди',
-    status_searching: 'Поиск',
-    status_importing: 'Импорт',
-    status_retry_wait: 'Ожидание повтора',
-    // Download actions
-    download_started: 'Загрузка начата: {title}',
-    download_complete: 'Загрузка завершена: {title}',
-    download_completed: 'Загрузка завершена: {title}',
-    download_failed: 'Ошибка загрузки: {msg}',
-    download_failed_anna_no_match: 'Anna\'s Archive не смог найти совпадающий MD5 LibGen для этой книги. Скачайте её вручную из Anna\'s Archive или выберите другой источник.',
-    download_failed_anna_no_match_action: 'Открыть Anna\'s Archive',
-    unknown_title: 'Неизвестное название',
-    unknown_error: 'Неизвестная ошибка',
-    retrying_download: 'Повтор загрузки',
-    retry_failed: 'Ошибка повтора',
-    cleared_completed: 'Завершённые загрузки очищены',
-    failed_clear: 'Не удалось очистить',
-    // Wishlist
-    wishlist_title: 'Список желаемого',
-    wishlist_add_book: 'Добавить книгу',
-    ph_wishlist_title: 'Название',
-    ph_wishlist_author: 'Автор (необязательно)',
-    opt_ebook: 'Книга',
-    opt_audiobook: 'Аудиокнига',
-    opt_manga: 'Манга',
-    add: 'Добавить',
-    cancel: 'Отмена',
-    wishlist_empty: 'Список желаемого пуст',
-    wishlist_empty_hint: 'Добавьте книги, которые хотите найти позже',
-    wishlist_search: 'Найти',
-    failed_load_wishlist: 'Не удалось загрузить список желаемого',
-    err_title_required: 'Требуется название',
-    added_to_wishlist: 'Добавлено в список желаемого',
-    failed_add_wishlist: 'Не удалось добавить в список желаемого',
-    removed_from_wishlist: 'Удалено из списка желаемого',
-    failed_delete: 'Не удалось удалить',
-    // Settings
-    s_user_mgmt_title: 'Управление пользователями',
-    add_new_user: 'Добавить пользователя',
-    add_user_btn: 'Добавить',
-    role_user: 'Пользователь',
-    role_admin: 'Админ',
-    last_login: 'Последний вход: {date}',
-    never: 'Никогда',
-    confirm_delete_user: 'Удалить пользователя «{username}»? Это нельзя отменить.',
-    s_connection_tests: 'Проверка подключений',
-    conn_prowlarr: 'Prowlarr',
-    conn_qbittorrent: 'qBittorrent',
-    conn_transmission: 'Transmission',
-    conn_sabnzbd: 'SABnzbd',
-    conn_audiobookshelf: 'Audiobookshelf',
-    conn_kavita: 'Kavita',
-    not_tested: 'Не проверено',
-    btn_test: 'Проверить',
-    s_search_sources: 'Источники поиска',
-    loading_sources: 'Загрузка источников...',
-    s_configuration: 'Конфигурация',
-    loading: 'Загрузка...',
-    not_configured: 'Не настроено',
-    no_config_data: 'Нет данных конфигурации',
-    failed_load_config: 'Не удалось загрузить конфигурацию',
-    no_sources: 'Нет настроенных источников',
-    enabled: 'Включено',
-    disabled: 'Отключено',
-    failed_load_sources: 'Не удалось загрузить источники',
-    testing: 'Проверка...',
-    connected: 'Подключено',
-    conn_error: 'Ошибка',
-    // TOTP settings toasts
-    failed_setup_totp: 'Не удалось настроить TOTP',
-    enter_6digit_code: 'Введите 6-значный код из приложения',
-    totp_enabled_success: 'Двухфакторная аутентификация включена',
-    verification_failed: 'Ошибка проверки',
-    enter_totp_code: 'Введите текущий TOTP-код',
-    totp_disabled_success: 'Двухфакторная аутентификация отключена',
-    failed_disable_totp: 'Не удалось отключить TOTP',
-    // User management toasts
-    user_role_updated: 'Роль пользователя обновлена',
-    failed_update_role: 'Не удалось обновить роль',
-    user_deleted: 'Пользователь удалён',
-    failed_delete_user: 'Не удалось удалить пользователя',
-    user_created: 'Пользователь создан',
-    failed_create_user: 'Не удалось создать пользователя',
-    // Auth
-    signed_in: 'Успешный вход',
-    admin_created: 'Аккаунт администратора создан. Добро пожаловать!',
-    account_created: 'Аккаунт создан. Пожалуйста, войдите.',
-    signed_out: 'Вы вышли',
-    err_credentials_required: 'Требуется логин и пароль',
-    err_invalid_credentials: 'Неверные учётные данные',
-    err_connection: 'Ошибка соединения',
-    err_code_required: 'Требуется код',
-    err_invalid_code: 'Неверный код',
-    backup_code_used: 'Использован резервный код. Рекомендуется создать новые.',
-    registration_failed: 'Ошибка регистрации',
-    // Stats
-    n_items_in_library: '{n} элементов в библиотеке',
-    // Search Preferences
-    search_preferences: 'Настройки поиска',
-    filter_non_english: 'Фильтровать неанглоязычные результаты',
-    filter_non_english_desc: 'Если включено, книги с неанглоязычными названиями скрываются из англоязычных источников. Многоязычные источники (Flibusta, Z-Library) всегда показывают все результаты.',
-    filter_enabled_toast: 'Фильтр иностранных языков включён',
-    filter_disabled_toast: 'Фильтр иностранных языков выключен — показаны все языки',
-    filter_update_failed: 'Не удалось обновить настройку фильтра',
-    filter_save_failed: 'Не удалось сохранить настройку фильтра',
-    // Flibusta / Z-Library config display
-    flibusta_enabled: 'Flibusta',
-    zlibrary_enabled: 'Z-Library',
-  }
-};
-
-// ============================================================
-// I18N FUNCTIONS
-// ============================================================
-function t(key, vars) {
-  const lang = I18N[currentLang] || I18N.en;
-  let val = lang[key] || I18N.en[key] || key;
-  if (vars) {
-    for (const [k, v] of Object.entries(vars)) {
-      val = val.replaceAll(`{${k}}`, v);
-    }
-  }
-  return val;
-}
+// Shared i18n strings and t() live in i18n.js (loaded first).
 
 function applyLanguage() {
   document.documentElement.lang = currentLang;
-  document.getElementById('lang-toggle').textContent = currentLang === 'en' ? 'RU' : 'EN';
 
   document.querySelectorAll('[data-i18n]').forEach(el => {
     el.textContent = t(el.dataset.i18n);
@@ -690,13 +15,6 @@ function applyLanguage() {
   document.querySelectorAll('[data-i18n-title]').forEach(el => {
     el.title = t(el.dataset.i18nTitle);
   });
-}
-
-function toggleLanguage() {
-  currentLang = currentLang === 'en' ? 'ru' : 'en';
-  localStorage.setItem('librarr_lang', currentLang);
-  applyLanguage();
-  refreshDynamicContent();
 }
 
 function refreshDynamicContent() {
@@ -946,229 +264,33 @@ function showAnnaNoMatchToast(title, annaUrl) {
 }
 
 // ============================================================
-// LOGIN / REGISTER / TOTP
+// SIGN-IN lives on its own page (/login, see login.html + auth.js).
 // ============================================================
-let pendingTOTPSession = '';
-
 function showLoginModal() {
-  document.getElementById('login-modal').classList.remove('hidden');
-  document.getElementById('login-modal').classList.add('flex');
-  showLoginForm();
-
-  // Check auth status to decide showing register link or OIDC button.
-  fetch('/api/auth/status', { credentials: 'include' }).then(r => r.json()).then(data => {
-    if (data.authenticated) {
-      hideLoginModal();
-      return;
-    }
-    // Always show register link — invite codes make self-registration secure.
-    // First user creates admin (no invite needed). After that, invite code required.
-    const regLink = document.getElementById('login-register-link');
-    regLink.classList.remove('hidden');
-    // has_users alone used to decide this, which meant a legacy
-    // AUTH_USERNAME/AUTH_PASSWORD operator (intentionally zero DB users)
-    // saw only the "create admin account" screen and had no way to reach a
-    // login form for the credentials they'd actually configured. Only
-    // default to first-run registration when there's truly nothing to log
-    // into yet.
-    if (!data.has_users && !data.legacy_auth_enabled) {
-      // First-run: default to the register form with a welcome banner. The
-      // login form has nothing to log into yet, so showing it first wastes a
-      // click and hides the actual setup step behind a "Register" link.
-      document.getElementById('login-subtitle').textContent = t('create_admin_account');
-      document.getElementById('first-run-banner').classList.remove('hidden');
-      const invField = document.getElementById('invite-code-field');
-      if (invField) invField.classList.add('hidden');
-      showRegisterForm();
-      // No accounts exist — hide the "Back to login" link in register form.
-      const backLinks = document.querySelectorAll('#register-form a[data-action="showLoginForm"]');
-      backLinks.forEach(a => a.parentElement.classList.add('hidden'));
-    } else {
-      document.getElementById('login-subtitle').textContent = t('login_subtitle');
-      document.getElementById('first-run-banner').classList.add('hidden');
-    }
-  }).catch(() => {});
-
-  // Check OIDC config.
-  fetch('/api/auth/status', { credentials: 'include' }).then(r => r.json()).then(data => {
-    if (data.oidc_enabled) {
-      document.getElementById('login-oidc-btn').classList.remove('hidden');
-      document.getElementById('oidc-login-link').textContent = t('login_with', {provider: data.oidc_provider_name || 'SSO'});
-    }
-  }).catch(() => {});
+  if (location.pathname !== '/login') location.replace('/login');
 }
-
-function hideLoginModal() {
-  document.getElementById('login-modal').classList.add('hidden');
-  document.getElementById('login-modal').classList.remove('flex');
-}
-
-function showLoginForm() {
-  document.getElementById('login-form').classList.remove('hidden');
-  document.getElementById('totp-form').classList.add('hidden');
-  document.getElementById('register-form').classList.add('hidden');
-  document.getElementById('login-username').focus();
-}
-
-function showRegisterForm() {
-  document.getElementById('login-form').classList.add('hidden');
-  document.getElementById('totp-form').classList.add('hidden');
-  document.getElementById('register-form').classList.remove('hidden');
-  document.getElementById('login-subtitle').textContent = t('create_your_account');
-  document.getElementById('register-username').focus();
-}
-
-function showTOTPForm() {
-  document.getElementById('login-form').classList.add('hidden');
-  document.getElementById('register-form').classList.add('hidden');
-  document.getElementById('totp-form').classList.remove('hidden');
-  document.getElementById('login-subtitle').textContent = t('s_totp_title');
-  document.getElementById('totp-code').focus();
-}
-
-document.getElementById('login-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const errEl = document.getElementById('login-error');
-  errEl.classList.add('hidden');
-
-  const username = document.getElementById('login-username').value.trim();
-  const password = document.getElementById('login-password').value;
-
-  if (!username || !password) {
-    errEl.textContent = t('err_credentials_required');
-    errEl.classList.remove('hidden');
-    return;
-  }
-
-  try {
-    const resp = await fetch('/api/login', {
-      method: 'POST',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username, password }),
-    });
-
-    const data = await resp.json().catch(() => ({}));
-
-    if (resp.ok && data.success) {
-      if (data.needs_totp) {
-        pendingTOTPSession = data.session_pending;
-        showTOTPForm();
-        return;
-      }
-      hideLoginModal();
-      updateUserHeader(data.username, data.role);
-      init();
-      showToast(t('signed_in'), 'success');
-    } else {
-      errEl.textContent = data.error || t('err_invalid_credentials');
-      errEl.classList.remove('hidden');
-    }
-  } catch (err) {
-    errEl.textContent = t('err_connection');
-    errEl.classList.remove('hidden');
-  }
-});
-
-document.getElementById('totp-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const errEl = document.getElementById('totp-error');
-  errEl.classList.add('hidden');
-
-  const code = document.getElementById('totp-code').value.trim();
-  if (!code) {
-    errEl.textContent = t('err_code_required');
-    errEl.classList.remove('hidden');
-    return;
-  }
-
-  try {
-    const resp = await fetch('/api/login/totp', {
-      method: 'POST',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ session_pending: pendingTOTPSession, code }),
-    });
-
-    const data = await resp.json().catch(() => ({}));
-    if (resp.ok && data.success) {
-      hideLoginModal();
-      updateUserHeader(data.username, data.role);
-      init();
-      showToast(t('signed_in'), 'success');
-      if (data.backup_code_used) showToast(t('backup_code_used'), 'warning');
-    } else {
-      errEl.textContent = data.error || t('err_invalid_code');
-      errEl.classList.remove('hidden');
-    }
-  } catch (err) {
-    errEl.textContent = t('err_connection');
-    errEl.classList.remove('hidden');
-  }
-});
-
-document.getElementById('register-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const errEl = document.getElementById('register-error');
-  errEl.classList.add('hidden');
-
-  const username = document.getElementById('register-username').value.trim();
-  const password = document.getElementById('register-password').value;
-  const inviteCode = (document.getElementById('register-invite-code')?.value || '').trim();
-
-  if (!username || !password) {
-    errEl.textContent = t('err_credentials_required');
-    errEl.classList.remove('hidden');
-    return;
-  }
-
-  try {
-    const body = { username, password };
-    if (inviteCode) body.invite_code = inviteCode;
-
-    const resp = await fetch('/api/register', {
-      method: 'POST',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    });
-
-    const data = await resp.json().catch(() => ({}));
-    if (resp.ok && data.success) {
-      if (data.token) {
-        // First user — auto-logged in.
-        hideLoginModal();
-        updateUserHeader(data.username, data.role);
-        init();
-        showToast(t('admin_created'), 'success');
-      } else {
-        showLoginForm();
-        showToast(t('account_created'), 'success');
-      }
-    } else {
-      errEl.textContent = data.error || t('registration_failed');
-      errEl.classList.remove('hidden');
-    }
-  } catch (err) {
-    errEl.textContent = t('err_connection');
-    errEl.classList.remove('hidden');
-  }
-});
+function hideLoginModal() {}
 
 function updateUserHeader(username, role) {
   if (username) {
     document.getElementById('header-user').classList.remove('hidden');
     document.getElementById('header-user').classList.add('flex');
     document.getElementById('header-username').textContent = username;
+    const av = document.getElementById('header-avatar');
+    if (av) av.textContent = (username.trim()[0] || '?').toUpperCase();
     document.getElementById('header-role').textContent = role || 'user';
     document.getElementById('logout-btn').classList.remove('hidden');
+    document.getElementById('logout-btn').classList.add('flex');
     state.currentUser = username;
     state.currentRole = role;
+    applyRoleVisibility();
   } else {
     document.getElementById('header-user').classList.add('hidden');
     document.getElementById('logout-btn').classList.add('hidden');
+    document.getElementById('logout-btn').classList.remove('flex');
     state.currentUser = null;
     state.currentRole = null;
+    applyRoleVisibility();
   }
 }
 
@@ -1177,34 +299,86 @@ async function doLogout() {
     await fetch('/api/logout', { method: 'POST', credentials: 'include' });
   } catch (e) {}
   updateUserHeader(null, null);
-  showLoginModal();
-  showToast(t('signed_out'), 'info');
+  // signed_out makes the login page ask the identity provider for a fresh sign-in;
+  // otherwise its own session would sign this person straight back in.
+  location.replace('/login?signed_out=1');
 }
 
 // ============================================================
 // MOBILE NAV
 // ============================================================
-function toggleMobileNav() {
-  const nav = document.getElementById('main-nav');
-  nav.classList.toggle('mobile-open');
+// On small screens the sidebar is a drawer; on desktop it is always in view and these do nothing.
+function setMobileNav(open) {
+  document.body.classList.toggle('nav-open', open);
+  document.querySelectorAll('[aria-controls="sidebar"]').forEach(b => b.setAttribute('aria-expanded', String(open)));
+  const sb = document.getElementById('sidebar');
+  if (open && sb && window.matchMedia('(max-width: 1023px)').matches) {
+    const target = sb.querySelector('.nav-tab.active') || sb.querySelector('.nav-tab');
+    if (target) target.focus({ preventScroll: true });
+  }
 }
+function toggleMobileNav() { setMobileNav(!document.body.classList.contains('nav-open')); }
+function closeMobileNav() { setMobileNav(false); }
 
-// Close mobile nav when a tab is selected
-function closeMobileNav() {
-  const nav = document.getElementById('main-nav');
-  nav.classList.remove('mobile-open');
+// QUICK SEARCH + KEYBOARD SHORTCUTS
+// ============================================================
+// The top bar's search works from any tab: it opens Search and runs the query.
+function quickSearch(q) {
+  q = q.trim();
+  if (!q) return;
+  switchTab('search');
+  const box = document.getElementById('search-input');
+  box.value = q;
+  doSearch(q);
 }
+document.getElementById('quick-search')?.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { quickSearch(e.target.value); e.target.value = ''; e.target.blur(); }
+  if (e.key === 'Escape') e.target.blur();
+});
+document.addEventListener('keydown', (e) => {
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (document.activeElement && document.activeElement.isContentEditable);
+  if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { closeMobileNav(); return; }
+  if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    e.preventDefault();
+    const qs = document.getElementById('quick-search');
+    if (qs && qs.offsetParent !== null) qs.focus();
+    else { switchTab('search'); document.getElementById('search-input').focus(); }
+  }
+});
 
 // TAB NAVIGATION
 // ============================================================
+// Settings holds server configuration: only admins see it. A signed-in person whose role is
+// known and is not admin gets neither the buttons nor the tab. An instance with no accounts has
+// no role to check, and keeps them.
+function isAdminOrOpen() {
+  return !state.currentRole || state.currentRole === 'admin';
+}
+
+function applyRoleVisibility() {
+  const show = isAdminOrOpen();
+  document.querySelectorAll('[data-admin-only]').forEach(el => el.classList.toggle('hidden', !show));
+  if (!show && state.currentTab === 'settings') switchTab('search');
+}
+
 function switchTab(tab) {
+  if (tab === 'settings' && !isAdminOrOpen()) tab = 'search';
   closeMobileNav();
   state.currentTab = tab;
 
-  // Update nav
+  // Update nav (sidebar and bottom bar share the .nav-tab buttons)
   document.querySelectorAll('.nav-tab').forEach(el => {
-    el.classList.toggle('active', el.dataset.tab === tab);
+    const on = el.dataset.tab === tab;
+    el.classList.toggle('active', on);
+    if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
   });
+  document.body.dataset.tab = tab;
+  const navBtn = document.querySelector('#main-nav .nav-tab[data-tab="' + tab + '"] [data-i18n]');
+  const title = document.getElementById('page-title');
+  if (title && navBtn) { title.textContent = navBtn.textContent; title.dataset.i18n = navBtn.dataset.i18n; }
+  const main = document.getElementById('content');
+  if (main) window.scrollTo({ top: 0 });
 
   // Update content
   document.querySelectorAll('.tab-content').forEach(el => {
@@ -2478,6 +1652,7 @@ function renderLibraryEbook(item, index) {
   return `
     <div class="book-card bg-slate-900 rounded-xl overflow-hidden border border-slate-800 hover:border-slate-600 relative group">
       ${coverHtml}
+      ${downloadButtonHtml(item)}
       <button data-action="deleteLibraryItem" data-id="${escapeHtml(item.id || '')}" data-type="book" data-title="${escapeHtml(item.title || '')}"
         class="absolute top-2 right-2 w-7 h-7 bg-red-600/80 hover:bg-red-500 text-white rounded-full text-xs opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center" title="Remove from library">&#x2715;</button>
       <div class="p-3">
@@ -2503,6 +1678,7 @@ function renderLibraryAudiobook(item, index) {
   return `
     <div class="book-card bg-slate-900 rounded-xl overflow-hidden border border-slate-800 hover:border-slate-600 relative group">
       ${coverHtml}
+      ${downloadButtonHtml(item)}
       <button data-action="deleteLibraryItem" data-id="${escapeHtml(item.id || '')}" data-type="audiobook" data-title="${escapeHtml(item.title || '')}"
         class="absolute top-2 right-2 w-7 h-7 bg-red-600/80 hover:bg-red-500 text-white rounded-full text-xs opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center" title="Remove from library">&#x2715;</button>
       <div class="p-3">
@@ -3031,12 +2207,18 @@ async function deleteRequestItem(id) {
 async function loadSettings() {
   loadConfig();
   loadSources();
-  loadTOTPStatus();
+  // With single sign-on the identity provider owns accounts and second factors, so Librarr's own
+  // user management, invites and authenticator-app setup have nothing to do: leave them out.
+  const sso = !!(state.config && state.config.oidc_enabled);
+  document.getElementById('user-mgmt-card')?.classList.toggle('hidden', sso);
+  if (!sso) loadTOTPStatus();
   loadSettingToggles();
   showChangePasswordIfMultiUser();
   if (state.currentRole === 'admin') {
-    loadUsers();
-    loadInviteCodes();
+    if (!sso) {
+      loadUsers();
+      loadInviteCodes();
+    }
     loadWebhooks();
     loadDuplicates();
   }
@@ -3974,6 +3156,8 @@ async function init() {
     // Update user header.
     if (cfg.current_user) {
       updateUserHeader(cfg.current_user, cfg.current_role);
+    } else {
+      applyRoleVisibility();   // no accounts: nothing to restrict, so show the admin-only parts
     }
 
     // Auth OK
@@ -3996,6 +3180,189 @@ init();
 // ============================================================
 // EVENT DELEGATION
 // ============================================================
+// ============================================================
+// UPLOADS: drop books anywhere on the page, or use "Add books"
+// ============================================================
+// Files are sent one at a time to POST /api/upload, which checks them, stores
+// them in the library on the server and records a library item, so they show
+// up in the library, the OPDS feed and the download button on any device.
+const UPLOAD_EXTS = ['.epub', '.pdf', '.mobi', '.azw3', '.m4b', '.mp3', '.zip', '.rar'];
+const UPLOAD_MAX_BYTES = 500 * 1024 * 1024;   // keep in step with maxUploadSize on the server
+const uploadState = { queue: [], running: false, added: 0, lastType: '' };
+
+function uploadExtOf(name) {
+  const i = name.lastIndexOf('.');
+  return i < 0 ? '' : name.slice(i).toLowerCase();
+}
+
+// One row per file. Built with textContent: a file name is untrusted text.
+function uploadRow(entry) {
+  const li = document.createElement('li');
+  li.className = 'text-sm';
+  const top = document.createElement('div');
+  top.className = 'flex items-center justify-between gap-3';
+  const name = document.createElement('span');
+  name.className = 'truncate text-slate-200';
+  name.textContent = entry.file.name;
+  const status = document.createElement('span');
+  status.className = 'shrink-0 text-xs text-slate-400';
+  top.append(name, status);
+  const bar = document.createElement('div');
+  bar.className = 'h-1 mt-1 rounded bg-slate-800 overflow-hidden';
+  const fill = document.createElement('div');
+  fill.className = 'h-full bg-indigo-500 transition-all';
+  fill.style.width = '0%';
+  bar.append(fill);
+  li.append(top, bar);
+  entry.ui = { li, status, fill, bar };
+  return li;
+}
+
+function setUploadStatus(entry, text, kind, pct) {
+  const ui = entry.ui;
+  ui.status.textContent = text;
+  ui.status.className = 'shrink-0 text-xs ' + (kind === 'ok' ? 'text-emerald-400' : kind === 'warn' ? 'text-amber-400' : kind === 'error' ? 'text-red-400' : 'text-slate-400');
+  if (pct !== undefined) ui.fill.style.width = pct + '%';
+  if (kind === 'error') ui.fill.className = 'h-full bg-red-500';
+  if (kind === 'ok' || kind === 'warn') ui.fill.style.width = '100%';
+}
+
+function enqueueUploads(fileList) {
+  const files = Array.from(fileList || []);
+  if (!files.length) return;
+  const panel = document.getElementById('upload-panel');
+  const list = document.getElementById('upload-list');
+  panel.classList.remove('hidden');
+  if (state.currentTab !== 'library' && typeof switchTab === 'function') switchTab('library');
+  for (const file of files) {
+    const entry = { file };
+    list.append(uploadRow(entry));
+    if (!UPLOAD_EXTS.includes(uploadExtOf(file.name))) {
+      setUploadStatus(entry, t('upload_unsupported'), 'error', 100);
+    } else if (file.size > UPLOAD_MAX_BYTES) {
+      setUploadStatus(entry, t('upload_too_large'), 'error', 100);
+    } else {
+      setUploadStatus(entry, t('upload_waiting'), 'info', 0);
+      uploadState.queue.push(entry);
+    }
+  }
+  runUploads();
+}
+
+function sendUpload(entry) {
+  return new Promise(resolve => {
+    const url = new URL('/api/upload', window.location.origin);
+    const key = getApiKey();
+    if (key) url.searchParams.set('apikey', key);
+    const body = new FormData();
+    body.append('file', entry.file, entry.file.name);
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', url.toString());
+    xhr.withCredentials = true;
+    xhr.upload.onprogress = e => {
+      if (!e.lengthComputable) return;
+      const pct = Math.min(99, Math.round((e.loaded / e.total) * 100));
+      setUploadStatus(entry, t('upload_sending', { pct }), 'info', pct);
+      if (e.loaded >= e.total) setUploadStatus(entry, t('upload_processing'), 'info', 99);
+    };
+    xhr.onerror = () => { setUploadStatus(entry, t('upload_failed'), 'error', 100); resolve(); };
+    xhr.onload = () => {
+      let data = {};
+      try { data = JSON.parse(xhr.responseText); } catch { /* not JSON: fall through to the status */ }
+      if (xhr.status === 401) {
+        showLoginModal();
+        setUploadStatus(entry, t('upload_failed'), 'error', 100);
+      } else if (xhr.status === 200 && data.success) {
+        uploadState.lastType = data.type || uploadState.lastType;
+        if (data.duplicate) {
+          setUploadStatus(entry, t('upload_duplicate'), 'warn');
+        } else {
+          uploadState.added += 1;
+          setUploadStatus(entry, t('upload_done'), 'ok');
+        }
+      } else {
+        setUploadStatus(entry, data.error || `${t('upload_failed')} (${xhr.status})`, 'error', 100);
+      }
+      resolve();
+    };
+    xhr.send(body);
+  });
+}
+
+async function runUploads() {
+  if (uploadState.running) return;
+  uploadState.running = true;
+  try {
+    while (uploadState.queue.length) await sendUpload(uploadState.queue.shift());
+  } finally {
+    uploadState.running = false;
+  }
+  if (uploadState.added > 0) {
+    showToast(t('upload_summary', { n: uploadState.added }), 'success');
+    // show the shelf the book landed on, newest first
+    const tab = uploadState.lastType === 'audiobook' ? 'audiobooks' : 'ebooks';
+    if (typeof switchLibraryTab === 'function') switchLibraryTab(tab);
+    loadStats();
+  }
+  uploadState.added = 0;
+}
+
+function clearUploads() {
+  if (uploadState.running) return;
+  document.getElementById('upload-list').replaceChildren();
+  document.getElementById('upload-panel').classList.add('hidden');
+}
+
+// Dragging files over the page shows the drop target; dropping anywhere adds them.
+(function initUploadDrop() {
+  const overlay = document.getElementById('upload-overlay');
+  if (!overlay) return;
+  let depth = 0;
+  const hasFiles = e => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
+  document.addEventListener('dragenter', e => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    depth += 1;
+    overlay.classList.remove('hidden');
+  });
+  document.addEventListener('dragover', e => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();                 // without this the browser refuses the drop
+    e.dataTransfer.dropEffect = 'copy';
+  });
+  document.addEventListener('dragleave', e => {
+    if (!hasFiles(e)) return;
+    depth = Math.max(0, depth - 1);
+    if (depth === 0) overlay.classList.add('hidden');
+  });
+  document.addEventListener('drop', e => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();                 // otherwise the browser would open the file instead
+    depth = 0;
+    overlay.classList.add('hidden');
+    enqueueUploads(e.dataTransfer.files);
+  });
+})();
+
+// A book that lives on the server can be saved to the device you are using.
+function libraryFileUrl(id) {
+  const u = new URL(`/api/library/${encodeURIComponent(id)}/file`, window.location.origin);
+  const key = getApiKey();
+  if (key) u.searchParams.set('apikey', key);
+  return u.pathname + u.search;
+}
+
+function downloadButtonHtml(item) {
+  // only books stored by this server (numeric id, a file on disk); items listed from
+  // an external library such as Audiobookshelf have neither
+  if (!item.file_path || !/^\d+$/.test(String(item.id))) return '';
+  return `<a href="${escapeHtml(libraryFileUrl(item.id))}" download
+      class="absolute top-2 left-2 w-7 h-7 bg-indigo-600/80 hover:bg-indigo-500 text-white rounded-full opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity flex items-center justify-center"
+      title="${escapeHtml(t('download_book'))}" aria-label="${escapeHtml(t('download_book'))}">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+    </a>`;
+}
+
 // Replaces all inline on*= attributes so the UI runs under a strict
 // Content-Security-Policy (script-src 'self'). Markup declares intent via
 // data-action="..."; this explicit whitelist maps it to code — markup can
@@ -4008,7 +3375,7 @@ const CLICK_ACTIONS = {
   testConnection: el => testConnection(el.dataset.arg),
   saveIntegration: el => saveIntegration(el.dataset.arg),
   toggleMobileNav: () => toggleMobileNav(),
-  toggleLanguage: () => toggleLanguage(),
+  closeMobileNav: () => closeMobileNav(),
   showLoginForm: () => showLoginForm(),
   showRegisterForm: () => showRegisterForm(),
   showWishlistForm: () => showWishlistForm(),
@@ -4040,6 +3407,8 @@ const CLICK_ACTIONS = {
   watchDiscoverAuthor: () => watchDiscoverAuthor(),
   browseDiscoverGenre: el => browseDiscoverGenre(el.dataset.genre),
   deleteLibraryItem: el => deleteLibraryItem(el.dataset.id, el.dataset.type, el.dataset.title),
+  pickUploadFiles: () => document.getElementById('upload-input').click(),
+  clearUploads: () => clearUploads(),
   goLibraryPage: el => goLibraryPage(+el.dataset.page),
   searchWishlistItem: el => searchWishlistItem(el.dataset.title, el.dataset.mediaType),
   deleteWishlistItem: el => deleteWishlistItem(+el.dataset.id),
@@ -4074,6 +3443,7 @@ document.addEventListener('click', e => {
 });
 
 const CHANGE_ACTIONS = {
+  uploadFilesChosen: el => { enqueueUploads(el.files); el.value = ''; },
   changeUserRole: el => changeUserRole(+el.dataset.id, el.value),
   toggleForeignLangFilter: () => toggleForeignLangFilter(),
   toggleRemoveTorrent: () => toggleRemoveTorrent(),

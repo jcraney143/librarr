@@ -6,95 +6,23 @@
 <title>Librarr</title>
 <link rel="stylesheet" href="/static/css/fonts.css">
 <link rel="stylesheet" href="/static/css/app.css">
+<link rel="stylesheet" href="/static/css/shell.css">
 <!-- Tailwind Play CDN + Inter, vendored: UI works offline and CSP stays script-src 'self' -->
 <script src="/static/js/vendor/tailwind.js"></script>
 <script src="/static/js/tailwind-config.js"></script>
 </head>
-<body class="bg-slate-950 text-slate-200 font-sans min-h-screen">
+<body class="bg-slate-950 text-slate-200 font-sans min-h-screen" data-tab="search">
+<a href="#content" class="skip-link" data-i18n="skip_to_content">Skip to content</a>
 
 <!-- Toast Container -->
-<div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
-
-<!-- Login Modal -->
-<div id="login-modal" class="fixed inset-0 z-40 modal-backdrop hidden items-center justify-center">
-  <div class="bg-slate-900 border border-slate-700 rounded-xl p-8 w-full max-w-md mx-4 shadow-2xl">
-    <div class="flex items-center gap-3 mb-6">
-      <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center">
-        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-      </div>
-      <div>
-        <h2 class="text-xl font-bold text-white">Librarr</h2>
-        <p id="login-subtitle" class="text-sm text-slate-400" data-i18n="login_subtitle">Sign in to continue</p>
-      </div>
-    </div>
-
-    <!-- First-run welcome banner (shown only when has_users=false) -->
-    <div id="first-run-banner" class="hidden mb-5 px-3 py-2 rounded-lg bg-indigo-500/10 border border-indigo-500/30 flex items-center gap-2">
-      <span class="text-[10px] font-semibold uppercase tracking-wider bg-indigo-500 text-white px-2 py-0.5 rounded">Setup</span>
-      <span class="text-xs text-slate-300">First-run: create your admin account below.</span>
-    </div>
-
-    <!-- Login Form -->
-    <form id="login-form" class="space-y-4">
-      <div>
-        <label class="block text-sm font-medium text-slate-300 mb-1" data-i18n="label_username">Username</label>
-        <input type="text" id="login-username" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500" placeholder="Username" data-i18n-placeholder="ph_username" autocomplete="username">
-      </div>
-      <div>
-        <label class="block text-sm font-medium text-slate-300 mb-1" data-i18n="label_password">Password</label>
-        <input type="password" id="login-password" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500" placeholder="Password" data-i18n-placeholder="ph_password" autocomplete="current-password">
-      </div>
-      <div id="login-error" class="text-red-400 text-sm hidden"></div>
-      <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 rounded-lg transition-colors" data-i18n="login_sign_in">
-        Sign In
-      </button>
-      <div id="login-oidc-btn" class="hidden">
-        <div class="flex items-center gap-3 my-2"><div class="flex-1 border-t border-slate-700"></div><span class="text-xs text-slate-500" data-i18n="login_or">or</span><div class="flex-1 border-t border-slate-700"></div></div>
-        <a id="oidc-login-link" href="/auth/oidc/login" class="block w-full text-center bg-slate-700 hover:bg-slate-600 text-white font-semibold py-2.5 rounded-lg transition-colors" data-i18n="login_sso">
-          Login with SSO
-        </a>
-      </div>
-      <p id="login-register-link" class="text-center text-sm text-slate-500 hidden" data-i18n-html="login_no_account">
-        No account? <a href="#" data-action="showRegisterForm" class="text-indigo-400 hover:text-indigo-300">Register</a>
-      </p>
-    </form>
-
-    <!-- TOTP Form (shown after password login when 2FA is enabled) -->
-    <form id="totp-form" class="space-y-4 hidden">
-      <p class="text-sm text-slate-400" data-i18n="totp_enter_code">Enter the 6-digit code from your authenticator app, or a backup code.</p>
-      <div>
-        <label class="block text-sm font-medium text-slate-300 mb-1" data-i18n="totp_code_label">TOTP Code</label>
-        <input type="text" id="totp-code" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-center text-lg tracking-widest" placeholder="000000" autocomplete="one-time-code" maxlength="8">
-      </div>
-      <div id="totp-error" class="text-red-400 text-sm hidden"></div>
-      <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 rounded-lg transition-colors" data-i18n="totp_verify">
-        Verify
-      </button>
-      <p class="text-center text-sm"><a href="#" data-action="showLoginForm" class="text-slate-500 hover:text-slate-300" data-i18n="back_to_login">Back to login</a></p>
-    </form>
-
-    <!-- Register Form -->
-    <form id="register-form" class="space-y-4 hidden">
-      <div>
-        <label class="block text-sm font-medium text-slate-300 mb-1" data-i18n="label_username">Username</label>
-        <input type="text" id="register-username" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500" placeholder="Choose a username" data-i18n-placeholder="ph_choose_username" autocomplete="username">
-      </div>
-      <div>
-        <label class="block text-sm font-medium text-slate-300 mb-1" data-i18n="label_password">Password</label>
-        <input type="password" id="register-password" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500" placeholder="Min 6 characters" data-i18n-placeholder="ph_min_6_chars" autocomplete="new-password">
-      </div>
-      <div id="invite-code-field">
-        <label class="block text-sm font-medium text-slate-300 mb-1">Invite Code</label>
-        <input type="text" id="register-invite-code" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500" placeholder="Enter invite code from admin" autocomplete="off">
-      </div>
-      <div id="register-error" class="text-red-400 text-sm hidden"></div>
-      <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-lg transition-colors" data-i18n="create_account">
-        Create Account
-      </button>
-      <p class="text-center text-sm"><a href="#" data-action="showLoginForm" class="text-slate-500 hover:text-slate-300" data-i18n="back_to_login">Back to login</a></p>
-    </form>
+<div id="upload-overlay" class="hidden fixed inset-0 z-40 pointer-events-none flex items-center justify-center bg-slate-950/80 backdrop-blur-sm" aria-hidden="true">
+  <div class="border-2 border-dashed border-indigo-400 rounded-3xl px-12 py-14 text-center bg-slate-900/80">
+    <svg class="w-12 h-12 mx-auto mb-3 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 4v12m0-12l-4 4m4-4l4 4M4 20h16"/></svg>
+    <p class="text-xl font-semibold text-white" data-i18n="upload_drop">Drop books to add them to your library</p>
+    <p class="text-sm text-slate-400 mt-1" data-i18n="upload_drop_hint">EPUB, PDF, MOBI, AZW3, M4B, MP3, ZIP or RAR</p>
   </div>
 </div>
+<div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
 
 <!-- Discover Book Detail Modal -->
 <div id="discover-modal" class="fixed inset-0 z-40 modal-backdrop hidden items-center justify-center p-4">
@@ -112,75 +40,107 @@
 </div>
 
 <!-- Main App -->
-<div id="app" class="min-h-screen flex flex-col">
+<div id="app" class="app-shell">
 
-  <!-- Header -->
-  <header class="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <button data-action="toggleMobileNav" class="hamburger-btn text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors" aria-label="Menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-        <div class="w-9 h-9 bg-indigo-600 rounded-lg flex items-center justify-center flex-shrink-0">
-          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-        </div>
-        <div>
-          <h1 class="text-lg font-bold text-white leading-tight">Librarr</h1>
-          <p class="text-xs text-slate-400 hidden sm:block" data-i18n="header_subtitle">Self-hosted book manager</p>
-        </div>
+  <div id="sidebar-scrim" class="sidebar-scrim" data-action="closeMobileNav" aria-hidden="true"></div>
+
+  <!-- Sidebar: primary navigation on desktop, a slide-in drawer on small screens -->
+  <aside id="sidebar" class="sidebar" aria-label="Main">
+    <div class="sb-brand">
+      <span class="brand-mark brand-mark-sm" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><path d="M16 9.2c-2-1.5-4.6-2.2-8-2.2v15.5c3.4 0 6 .7 8 2.2m0-15.5c2-1.5 4.6-2.2 8-2.2v15.5c-3.4 0-6 .7-8 2.2m0-15.5v15.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+      <div class="sb-brand-text">
+        <h1 class="app-wordmark">Librarr</h1>
+        <p class="sb-tag" data-i18n="header_subtitle">Self-hosted book manager</p>
       </div>
-      <div class="flex items-center gap-2">
-        <span id="header-stats" class="text-xs text-slate-500 hidden sm:block"></span>
-        <span id="header-user" class="text-xs text-slate-400 hidden sm:flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-          <span id="header-username"></span>
-          <span id="header-role" class="px-1.5 py-0.5 rounded text-xs bg-slate-800 text-slate-500"></span>
+    </div>
+
+    <nav id="main-nav" class="sb-nav" aria-label="Sections">
+        <p class="sb-group" data-i18n="nav_group_discover">Discover</p>
+        <button data-action="switchTab" data-arg="search" data-tab="search" class="nav-tab active">
+          <svg class="nav-ico" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <span data-i18n="nav_search">Search</span>
+          
+        </button>
+        <button data-action="switchTab" data-arg="discover" data-tab="discover" class="nav-tab">
+          <svg class="nav-ico" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span data-i18n="nav_discover">Discover</span>
+          
+        </button>
+        <p class="sb-group" data-i18n="nav_group_collection">Collection</p>
+        <button data-action="switchTab" data-arg="library" data-tab="library" class="nav-tab">
+          <svg class="nav-ico" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>
+          <span data-i18n="nav_library">Library</span>
+          
+        </button>
+        <button data-action="switchTab" data-arg="wishlist" data-tab="wishlist" class="nav-tab">
+          <svg class="nav-ico" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          <span data-i18n="nav_wishlist">Wishlist</span>
+          
+        </button>
+        <p class="sb-group" data-i18n="nav_group_activity">Activity</p>
+        <button data-action="switchTab" data-arg="downloads" data-tab="downloads" class="nav-tab">
+          <svg class="nav-ico" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span data-i18n="nav_downloads">Downloads</span>
+          <span id="dl-badge" class="nav-badge hidden"></span>
+        </button>
+        <button data-action="switchTab" data-arg="requests" data-tab="requests" class="nav-tab">
+          <svg class="nav-ico" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span data-i18n="nav_requests">Requests</span>
+          <span id="requests-badge" class="nav-badge hidden"></span>
+        </button>
+        <button data-action="switchTab" data-arg="calendar" data-tab="calendar" class="nav-tab">
+          <svg class="nav-ico" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span data-i18n="nav_calendar">Calendar</span>
+          
+        </button>
+        <p class="sb-group hidden" data-admin-only data-i18n="nav_group_system">System</p>
+        <button data-action="switchTab" data-arg="settings" data-tab="settings" data-admin-only class="nav-tab hidden">
+          <svg class="nav-ico" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span data-i18n="nav_settings">Settings</span>
+          
+        </button>
+    </nav>
+
+    <div class="sb-foot">
+      <div id="header-user" class="sb-user hidden">
+        <span id="header-avatar" class="sb-avatar" aria-hidden="true"></span>
+        <span class="sb-user-text">
+          <span id="header-username" class="sb-username"></span>
+          <span id="header-role" class="sb-role"></span>
         </span>
-        <button data-action="doLogout" id="logout-btn" class="hidden p-2 text-slate-400 hover:text-red-400 rounded-lg hover:bg-slate-800 transition-colors" data-i18n-title="sign_out" title="Sign out">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-        </button>
-        <button data-action="toggleLanguage" id="lang-toggle" class="p-2 text-xs font-bold text-slate-400 hover:text-indigo-400 rounded-lg hover:bg-slate-800 transition-colors">RU</button>
-        <button data-action="switchTab" data-arg="settings" class="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors" data-i18n-title="nav_settings" title="Settings">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <button data-action="doLogout" id="logout-btn" class="hidden sb-logout" data-i18n-title="sign_out" title="Sign out" aria-label="Sign out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12H4m0 0 3-3m-3 3 3 3M10 5V4.5A1.5 1.5 0 0 1 11.5 3H18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6.5A1.5 1.5 0 0 1 10 19.5V19"/></svg>
         </button>
       </div>
     </div>
+  </aside>
 
-    <!-- Nav Tabs -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <nav class="flex gap-1 -mb-px overflow-x-auto" id="main-nav">
-        <button data-action="switchTab" data-arg="search" class="nav-tab active px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors whitespace-nowrap" data-tab="search">
-          <svg class="w-4 h-4 inline mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg><span data-i18n="nav_search">Search</span>
-        </button>
-        <button data-action="switchTab" data-arg="discover" class="nav-tab px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors whitespace-nowrap" data-tab="discover">
-          <svg class="w-4 h-4 inline mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><span data-i18n="nav_discover">Discover</span>
-        </button>
-        <button data-action="switchTab" data-arg="library" class="nav-tab px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors whitespace-nowrap" data-tab="library">
-          <svg class="w-4 h-4 inline mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg><span data-i18n="nav_library">Library</span>
-        </button>
-        <button data-action="switchTab" data-arg="downloads" class="nav-tab px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors whitespace-nowrap relative" data-tab="downloads">
-          <svg class="w-4 h-4 inline mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg><span data-i18n="nav_downloads">Downloads</span>
-          <span id="dl-badge" class="hidden ml-1 px-1.5 py-0.5 text-xs bg-indigo-600 text-white rounded-full"></span>
-        </button>
-        <button data-action="switchTab" data-arg="wishlist" class="nav-tab px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors whitespace-nowrap" data-tab="wishlist">
-          <svg class="w-4 h-4 inline mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg><span data-i18n="nav_wishlist">Wishlist</span>
-        </button>
-        <button data-action="switchTab" data-arg="requests" class="nav-tab px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors whitespace-nowrap relative" data-tab="requests">
-          <svg class="w-4 h-4 inline mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg><span data-i18n="nav_requests">Requests</span>
-          <span id="requests-badge" class="hidden ml-1 px-1.5 py-0.5 text-xs bg-indigo-600 text-white rounded-full"></span>
-        </button>
-        <button data-action="switchTab" data-arg="calendar" class="nav-tab px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors whitespace-nowrap" data-tab="calendar">
-          <svg class="w-4 h-4 inline mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg><span data-i18n="nav_calendar">Calendar</span>
-        </button>
-        <button data-action="switchTab" data-arg="settings" class="nav-tab px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors whitespace-nowrap" data-tab="settings">
-          <svg class="w-4 h-4 inline mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span data-i18n="nav_settings">Settings</span>
-        </button>
-      </nav>
-    </div>
-  </header>
+  <div class="app-main">
+
+    <!-- Top bar: where you are, a quick search from anywhere, and the one primary action -->
+    <header class="topbar sticky">
+      <button data-action="toggleMobileNav" class="hamburger-btn" aria-label="Menu" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <h2 id="page-title" class="topbar-title" data-i18n="nav_search">Search</h2>
+      <label class="topbar-search">
+        <span class="sr-only" data-i18n="quick_search">Quick search</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg>
+        <input id="quick-search" type="search" autocomplete="off" enterkeyhint="search" data-i18n-placeholder="quick_search_ph" placeholder="Search for a book…">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <span id="header-stats" class="topbar-stats"></span>
+      <button id="topbar-add" data-action="pickUploadFiles" class="topbar-add" data-i18n-title="upload_add_title" title="Add books from your device">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span data-i18n="upload_add">Add books</span>
+      </button>
+    </header>
+
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+  <main id="content" class="content" tabindex="-1">
 
     <!-- ==================== SEARCH TAB ==================== -->
     <div id="tab-search" class="tab-content active">
@@ -271,7 +231,21 @@
           <button data-action="switchLibraryTab" data-arg="audiobooks" class="lib-tab px-4 py-1.5 text-sm font-medium rounded-lg bg-slate-800 text-slate-400 hover:text-white transition-colors" data-ltab="audiobooks">Audiobooks</button>
           <button data-action="switchLibraryTab" data-arg="manga" class="lib-tab px-4 py-1.5 text-sm font-medium rounded-lg bg-slate-800 text-slate-400 hover:text-white transition-colors" data-ltab="manga">Manga</button>
         </div>
+        <div class="flex items-center gap-2">
+          <button data-action="pickUploadFiles" class="flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition-colors" title="Add books from your device">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v12m0-12l-4 4m4-4l4 4M4 20h16"/></svg>
+            <span data-i18n="upload_add">Add books</span>
+          </button>
+          <input type="file" id="upload-input" class="hidden" multiple accept=".epub,.pdf,.mobi,.azw3,.m4b,.mp3,.zip,.rar" data-action-change="uploadFilesChosen">
+        </div>
         <input type="text" id="library-search" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" placeholder="Filter library..." data-i18n-placeholder="library_filter_placeholder">
+      </div>
+      <div id="upload-panel" class="hidden mb-4 bg-slate-900 border border-slate-800 rounded-xl p-3" aria-live="polite">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-semibold text-white" data-i18n="upload_title">Adding books</h3>
+          <button data-action="clearUploads" class="text-xs text-slate-400 hover:text-white" data-i18n="upload_clear">Clear</button>
+        </div>
+        <ul id="upload-list" class="space-y-2"></ul>
       </div>
       <div id="library-empty" class="hidden text-center py-16">
         <h2 class="text-2xl font-bold text-white mb-2" data-i18n="library_empty">Your library is empty</h2>
@@ -390,7 +364,7 @@
 
     <!-- ==================== SETTINGS TAB ==================== -->
     <div id="tab-settings" class="tab-content">
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 mb-6">
+      <div id="user-mgmt-card" class="bg-slate-900 border border-slate-800 rounded-xl p-5 mb-6">
         <div class="flex items-start justify-between mb-4 gap-3">
           <div>
             <h3 class="text-sm font-semibold text-slate-300 uppercase tracking-wider" data-i18n="s_user_mgmt_title">User Management</h3>
@@ -871,8 +845,35 @@
     </div>
 
   </main>
+  </div><!-- /.app-main -->
+
+  <!-- Bottom bar: the four things used most on a phone, plus the full menu -->
+  <nav id="bottom-nav" class="bottom-nav" aria-label="Quick">
+    <button data-action="switchTab" data-arg="search" data-tab="search" class="nav-tab bn-item">
+      <svg class="nav-ico" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      <span data-i18n="nav_search">Search</span>
+    </button>
+    <button data-action="switchTab" data-arg="library" data-tab="library" class="nav-tab bn-item">
+      <svg class="nav-ico" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>
+      <span data-i18n="nav_library">Library</span>
+    </button>
+    <button data-action="switchTab" data-arg="downloads" data-tab="downloads" class="nav-tab bn-item">
+      <svg class="nav-ico" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+      <span data-i18n="nav_downloads">Downloads</span>
+    </button>
+    <button data-action="switchTab" data-arg="wishlist" data-tab="wishlist" class="nav-tab bn-item">
+      <svg class="nav-ico" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+      <span data-i18n="nav_wishlist">Wishlist</span>
+    </button>
+    <button data-action="toggleMobileNav" class="bn-item" aria-controls="sidebar">
+      <svg class="nav-ico" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span data-i18n="nav_menu">Menu</span>
+    </button>
+  </nav>
 </div>
 
+<script src="/static/js/i18n.js"></script>
 <script src="/static/js/app.js"></script>
+<script src="/static/js/ui-fx.js"></script>
 </body>
 </html>
