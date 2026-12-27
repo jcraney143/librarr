@@ -1,0 +1,42 @@
+# Librarr behind a self-hosted Warden (Auth0-compatible identity platform) on a NAS or home server.
+# Copy next to a .env, edit the three EDIT lines, then:  docker compose -f docker-compose.warden.example.yml up -d
+#
+# Warden usually runs with Caddy's private certificate authority ("tls internal"), so the Librarr
+# container has to (1) find the Warden hostname and (2) trust that authority. Put Caddy's public root
+# certificate in ./warden-ca/root.crt:   docker exec <caddy-container> cat /data/caddy/pki/authorities/local/root.crt
+# SSL_CERT_DIR ADDS that folder to the system roots, so Librarr's other HTTPS calls keep working.
+#
+# In Warden's dashboard create a "Regular Web Application" with this callback URL:
+#   http://<librarr-host>:5050/auth/oidc/callback      (use https when Librarr is behind a TLS proxy)
+# Then put OIDC_CLIENT_ID and OIDC_CLIENT_SECRET in .env (never in this file, never in a chat or a commit).
+services:
+  librarr:
+    image: ghcr.io/jcraney143/librarr:latest
+    container_name: librarr
+    restart: unless-stopped
+    ports:
+      - "5050:5050"
+    env_file: .env
+    environment:
+      LIBRARR_PORT: "5050"
+      LIBRARR_DB_PATH: /data/librarr.db
+      SSL_CERT_DIR: /etc/ssl/certs:/warden-ca
+      OIDC_ENABLED: "true"
+      OIDC_PROVIDER_NAME: Warden
+      # EDIT: Warden's public address, including a non-default port and the trailing slash.
+      OIDC_ISSUER: https://auth.example.com:18443/
+      # EDIT: where people open Librarr, plus /auth/oidc/callback. Must match the dashboard exactly.
+      OIDC_REDIRECT_URI: http://192.168.1.50:5050/auth/oidc/callback
+    # EDIT: only if the NAS's own DNS cannot answer for the Warden hostname from inside a container.
+    extra_hosts:
+      - "auth.example.com:192.168.1.50"
+    volumes:
+      - librarr-data:/data
+      - ./warden-ca:/warden-ca:ro
+      # EDIT: your library locations.
+      - /srv/media/ebooks:/books/ebooks
+      - /srv/media/audiobooks:/books/audiobooks
+      - /srv/media/manga:/books/manga
+
+volumes:
+  librarr-data:
